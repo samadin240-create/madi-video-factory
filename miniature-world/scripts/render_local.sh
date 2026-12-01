@@ -15,7 +15,7 @@ mkdir -p miniature-world/output
   --end-frame "$END_FRAME" \
   --output-dir miniature-world/output
 
-ffmpeg -y -framerate 24 \
+ffmpeg -y -framerate 24 -start_number 1 \
   -i miniature-world/output/frames/frame_%04d.png \
   -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p \
   miniature-world/output/the-tiny-builders-"$MODE".mp4
