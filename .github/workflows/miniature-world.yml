@@ -50,7 +50,7 @@ jobs:
 
       - name: Encode MP4
         run: |
-          ffmpeg -y -framerate 24 \
+          ffmpeg -y -framerate 24 -start_number 1 \
             -i miniature-world/output/frames/frame_%04d.png \
             -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p \
             miniature-world/output/the-tiny-builders-${{ inputs.render_mode }}.mp4
