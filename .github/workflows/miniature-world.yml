@@ -14,6 +14,7 @@ on:
   push:
     paths:
       - ".github/workflows/miniature-world.yml"
+      - "miniature-world/blender/**"
 
 permissions:
   contents: read
@@ -52,6 +53,7 @@ jobs:
           blender -b --python miniature-world/blender/build_pilot.py -- \
             --end-frame "${{ steps.settings.outputs.end_frame }}" \
             --output-dir miniature-world/output
+          test -f miniature-world/output/frames/frame_0001.png
 
       - name: Encode MP4
         run: |
