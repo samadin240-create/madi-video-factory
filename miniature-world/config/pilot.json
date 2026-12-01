@@ -1,0 +1,12 @@
+{
+  "project": "MADI Miniature World Studio",
+  "episode": "The Tiny Builders",
+  "resolution": [1920, 1080],
+  "fps": 24,
+  "duration_seconds": 60,
+  "preview_seconds": 5,
+  "render_engine": "BLENDER_EEVEE_NEXT",
+  "output": "output/the-tiny-builders.mp4",
+  "visual_style": "stylized cinematic miniature 3D",
+  "approval_required_before_publishing": true
+}
