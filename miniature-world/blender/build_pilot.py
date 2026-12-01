@@ -208,7 +208,7 @@ def build_scene(end_frame, output_dir):
     camera.data.lens = 50
 
     scene = bpy.context.scene
-    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    scene.render.engine = "BLENDER_EEVEE"
     scene.eevee.taa_render_samples = 32
     scene.render.resolution_x = 1920
     scene.render.resolution_y = 1080
