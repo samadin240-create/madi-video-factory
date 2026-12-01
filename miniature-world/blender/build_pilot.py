@@ -98,10 +98,8 @@ def animate_group(objects, end_frame, dx=0.7):
         obj.keyframe_insert(data_path="location", frame=max(2, end_frame//2))
         obj.location.x = start.x + dx
         obj.keyframe_insert(data_path="location", frame=end_frame)
-        if obj.animation_data and obj.animation_data.action:
-            for fc in obj.animation_data.action.fcurves:
-                for key in fc.keyframe_points:
-                    key.interpolation = "BEZIER"
+        # Blender 5.x uses layered Actions; keyframes already default to Bezier.
+        # Avoid legacy Action.fcurves access, which was removed in Blender 5.
 
 def build_scene(end_frame, output_dir):
     bpy.ops.object.select_all(action="SELECT")
