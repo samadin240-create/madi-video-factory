@@ -5,7 +5,7 @@ MODE="${1:-preview}"
 BLENDER_BIN="${BLENDER_BIN:-blender}"
 
 case "$MODE" in
-  preview) END_FRAME=119 ;;
+  preview) END_FRAME=120 ;;
   final)   END_FRAME=1440 ;;
   *) echo "Usage: bash miniature-world/scripts/render_local.sh [preview|final]"; exit 2 ;;
 esac
