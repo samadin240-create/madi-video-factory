@@ -11,6 +11,9 @@ on:
           - preview
           - final
         default: preview
+  push:
+    paths:
+      - ".github/workflows/miniature-world.yml"
 
 permissions:
   contents: read
@@ -19,6 +22,8 @@ jobs:
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    env:
+      RENDER_MODE: ${{ inputs.render_mode || 'preview' }}
 
     steps:
       - name: Checkout repository
@@ -35,7 +40,7 @@ jobs:
         id: settings
         shell: bash
         run: |
-          if [ "${{ inputs.render_mode }}" = "final" ]; then
+          if [ "$RENDER_MODE" = "final" ]; then
             echo "end_frame=1440" >> "$GITHUB_OUTPUT"
           else
             echo "end_frame=120" >> "$GITHUB_OUTPUT"
@@ -53,14 +58,14 @@ jobs:
           ffmpeg -y -framerate 24 -start_number 1 \
             -i miniature-world/output/frames/frame_%04d.png \
             -c:v libx264 -preset veryfast -crf 20 -pix_fmt yuv420p \
-            miniature-world/output/the-tiny-builders-${{ inputs.render_mode }}.mp4
+            "miniature-world/output/the-tiny-builders-$RENDER_MODE.mp4"
 
       - name: Upload rendered video and Blender project
         uses: actions/upload-artifact@v4
         with:
-          name: MADI-Miniature-World-${{ inputs.render_mode }}
+          name: MADI-Miniature-World-${{ env.RENDER_MODE }}
           path: |
-            miniature-world/output/the-tiny-builders-${{ inputs.render_mode }}.mp4
+            miniature-world/output/the-tiny-builders-${{ env.RENDER_MODE }}.mp4
             miniature-world/output/tiny_builders.blend
           if-no-files-found: error
           retention-days: 7
